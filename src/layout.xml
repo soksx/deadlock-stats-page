@@ -1,0 +1,85 @@
+<!-- Everything the mod adds to the game's layouts. tools/graft puts each <insert> into the panel with that id ("@" means that panel type), after the given child or at the end. -->
+<mod>
+	<layout file="citadel_db_page_profile" script="see_stats">
+		<insert into="ProfileInfo" after="SelfName">
+			<Panel id="SeeStatsRank" hittest="false">
+				<Image id="SeeStatsRankImage" visible="false" hittest="false" scaling="stretch-to-fit-preserve-aspect" />
+			</Panel>
+		</insert>
+		<insert into="StatsContent" after="HeroList">
+			<Button id="SeeStatsOpen">
+				<Label id="SeeStatsOpenText" text="VS COMMUNITY" hittest="false" />
+			</Button>
+		</insert>
+		<insert into="StatsBlock">
+			<Panel id="SeeStatsPanel" visibility="collapse">
+				<Panel id="SeeStatsHeader">
+					<Label id="SeeStatsTitle" text="VS COMMUNITY" />
+					<Button id="SeeStatsStatlocker" class="SeeStatsLink"><Label text="STATLOCKER" hittest="false" /></Button>
+					<Button id="SeeStatsRanked" class="SeeStatsMode"><Label text="RANKED" hittest="false" /></Button>
+					<Button id="SeeStatsStandard" class="SeeStatsMode"><Label text="STANDARD" hittest="false" /></Button>
+					<DropDown id="SeeStatsSize">
+						<Label id="SeeStatsSize50" class="SeeStatsSizeOption" text="50 MATCHES" />
+						<Label id="SeeStatsSize100" class="SeeStatsSizeOption" text="100 MATCHES" />
+						<Label id="SeeStatsSize150" class="SeeStatsSizeOption" text="150 MATCHES" />
+						<Label id="SeeStatsSize300" class="SeeStatsSizeOption" text="300 MATCHES" />
+					</DropDown>
+				</Panel>
+				<Panel id="SeeStatsHeroes" />
+				<Panel id="SeeStatsStatusRow">
+					<Label id="SeeStatsStatus" text="" />
+					<Button id="SeeStatsRetry" class="SeeStatsLink" visibility="collapse"><Label text="RETRY" hittest="false" /></Button>
+				</Panel>
+				<Panel id="SeeStatsGrid" visibility="collapse">
+					<Panel id="SeeStatsLeft" class="SeeStatsColumn" />
+					<Panel id="SeeStatsRight" class="SeeStatsColumn" />
+				</Panel>
+				<Panel id="SeeStatsFooter" visibility="collapse">
+					<Label id="SeeStatsSample" text="" />
+					<Label id="SeeStatsBasis" text="" />
+					<Button id="SeeStatsCredit" class="SeeStatsLink"><Label text="STATS BY DEADLOCK API" hittest="false" /></Button>
+				</Panel>
+				<CitadelHTMLPanel id="SeeStatsWeb" visible="false" hittest="false" acceptsfocus="false" />
+			</Panel>
+		</insert>
+		<insert into="@CitadelProfilePage">
+			<Label id="SeeStatsAccount" text="{i:r:account_id}" visible="false" hittest="false" />
+		</insert>
+		<snippet name="SeeStatsHero">
+			<Panel class="SeeStatsHero">
+				<Label id="HeroName" text="{g:citadel_hero_name:hero_id}" hittest="false" />
+				<Label id="HeroCount" text="" hittest="false" />
+			</Panel>
+		</snippet>
+		<snippet name="SeeStatsGroup">
+			<Panel class="SeeStatsGroup">
+				<Panel class="SeeStatsGroupHead">
+					<Label id="GroupTitle" text="" />
+					<Label class="SeeStatsColumnName" text="PLAYER" />
+					<Label class="SeeStatsColumnName" text="COMMUNITY" />
+					<Label id="Badge" class="SeeStatsBadge" text="" />
+				</Panel>
+			</Panel>
+		</snippet>
+		<snippet name="SeeStatsMetric">
+			<Panel class="SeeStatsMetric">
+				<Label id="MetricName" text="" />
+				<Label id="Player" class="SeeStatsValue" text="" />
+				<Label id="Community" class="SeeStatsValue SeeStatsCommunity" text="" />
+				<Label id="Badge" class="SeeStatsBadge" text="" />
+			</Panel>
+		</snippet>
+	</layout>
+	<layout file="profile_card">
+		<insert into="@CitadelProfileCard">
+			<Label id="SeeStatsCardAccount" text="{i:r:account_id}" visible="false" hittest="false" />
+		</insert>
+	</layout>
+	<layout file="citadel_ui_context_menu_player" script="see_stats_menu">
+		<insert into="MenuOptionsContainer">
+			<Panel id="SeeStatsMenuRow" class="MenuRow">
+				<TextButton id="MenuButton" text="Player Profile" />
+			</Panel>
+		</insert>
+	</layout>
+</mod>

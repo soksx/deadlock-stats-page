@@ -1,0 +1,59 @@
+/* Rank next to the player's name, and the button above the game's hero list */
+CitadelProfilePage #ProfileInfo { min-width: 190px; overflow: noclip; }
+#SeeStatsRank { ignore-parent-flow: true; width: 84px; height: 64px; margin-left: 202px; margin-top: -8px; }
+#SeeStatsRankImage { width: 100%; height: 100%; }
+CitadelProfilePage #HeroList { padding-top: 54px; }
+#SeeStatsOpen { ignore-parent-flow: true; z-index: 2; width: 275px; height: 50px; background-color: #14241f; border-left: 3px solid #5fae93; }
+#SeeStatsOpen:hover { background-color: #1c352d; }
+#SeeStatsOpenText { margin-left: 18px; vertical-align: center; font-size: 16px; font-weight: bold; color: #ffefd7; }
+
+/* Comparison: covers the game's stats while it is open */
+#SeeStatsPanel { ignore-parent-flow: true; z-index: 3; width: 100%; height: 100%; padding: 18px 26px 12px 26px; flow-children: down; overflow: clip; background-color: #0b1110; }
+#SeeStatsHeader { width: 100%; height: 40px; flow-children: right; }
+#SeeStatsTitle { width: fill-parent-flow(1); vertical-align: center; font-size: 24px; font-weight: bold; color: #ffefd7; text-overflow: shrink; white-space: nowrap; }
+.SeeStatsLink { height: 24px; vertical-align: center; padding: 0px 10px; }
+.SeeStatsLink Label { vertical-align: center; font-size: 11px; font-weight: bold; color: #ffefd788; }
+.SeeStatsLink:hover Label { color: #ffefd7; }
+.SeeStatsMode { width: 104px; height: 36px; margin-left: 4px; vertical-align: center; background-color: #ffffff0a; border-bottom: 2px solid #ffffff00; }
+.SeeStatsMode Label { horizontal-align: center; vertical-align: center; font-size: 13px; font-weight: bold; color: #ffefd788; }
+.SeeStatsMode:hover { background-color: #ffffff14; }
+.SeeStatsMode.selected { background-color: #5fae9330; border-bottom: 2px solid #5fae93; }
+.SeeStatsMode.selected Label { color: #ffefd7; }
+#SeeStatsSize { width: 164px; height: 36px; margin-left: 12px; vertical-align: center; background-color: #ffffff0f; border: 1px solid #ffffff1c; }
+#SeeStatsSize Label { vertical-align: center; font-size: 13px; font-weight: bold; color: #ffefd7cc; }
+#SeeStatsSizeDropDownMenu { width: 164px; background-color: #121a18; border: 1px solid #ffffff22; }
+.SeeStatsSizeOption { width: 100%; height: 34px; padding: 0px 12px; }
+.SeeStatsSizeOption:hover { background-color: #5fae9330; }
+
+#SeeStatsHeroes { width: 100%; height: 30px; margin-top: 8px; flow-children: right; overflow: scroll squish; }
+.SeeStatsHero { height: 26px; margin-right: 4px; padding: 0px 9px; flow-children: right; background-color: #ffffff0a; border: 1px solid #ffffff00; }
+.SeeStatsHero:hover { background-color: #ffffff18; }
+.SeeStatsHero.selected { background-color: #5fae9330; border: 1px solid #5fae93; }
+.SeeStatsHero Label { vertical-align: center; font-size: 12px; font-weight: bold; color: #ffefd7bb; white-space: nowrap; }
+.SeeStatsHero.selected Label { color: #ffefd7; }
+.SeeStatsHero #HeroCount { margin-left: 6px; font-size: 10px; color: #ffefd766; }
+
+#SeeStatsStatusRow { width: 100%; height: 24px; margin-top: 4px; flow-children: right; }
+#SeeStatsStatus { vertical-align: center; font-size: 13px; color: #ffefd799; white-space: nowrap; }
+
+#SeeStatsGrid { width: 100%; height: fill-parent-flow(1); flow-children: right; overflow: clip; }
+.SeeStatsColumn { width: fill-parent-flow(1); height: 100%; flow-children: down; }
+#SeeStatsLeft { margin-right: 24px; }
+.SeeStatsGroup { width: 100%; height: fill-parent-flow(1); max-height: 138px; flow-children: down; }
+.SeeStatsGroupHead { width: 100%; height: 24px; flow-children: right; border-bottom: 1px solid #ffffff1c; }
+#GroupTitle { width: fill-parent-flow(1); vertical-align: center; font-size: 12px; font-weight: bold; color: #5fae93; }
+.SeeStatsColumnName { width: 74px; vertical-align: center; text-align: right; font-size: 9px; font-weight: bold; color: #ffefd755; }
+.SeeStatsMetric { width: 100%; height: 25px; flow-children: right; }
+#MetricName { width: fill-parent-flow(1); vertical-align: center; font-size: 13px; color: #ffefd7cc; text-overflow: shrink; white-space: nowrap; }
+.SeeStatsValue { width: 74px; vertical-align: center; text-align: right; font-size: 14px; font-weight: bold; color: #ffefd7; }
+.SeeStatsCommunity { font-weight: normal; color: #ffefd788; }
+.SeeStatsBadge { width: 96px; height: 20px; margin-left: 12px; padding-top: 3px; vertical-align: center; text-align: center; font-size: 11px; font-weight: bold; color: #ffefd755; background-color: #ffffff08; }
+.SeeStatsBadge.good { color: #86dcbc; background-color: #2f7a6040; }
+.SeeStatsBadge.bad { color: #eba493; background-color: #8a403240; }
+.SeeStatsBadge:hover { background-color: #ffffff26; }
+
+#SeeStatsFooter { width: 100%; height: 24px; flow-children: right; border-top: 1px solid #ffffff12; }
+#SeeStatsSample { vertical-align: center; font-size: 11px; color: #ffefd799; }
+#SeeStatsBasis { width: fill-parent-flow(1); margin-left: 18px; vertical-align: center; font-size: 11px; color: #ffefd766; }
+/* Has to count as visible, or the game does not run the page */
+#SeeStatsWeb { ignore-parent-flow: true; width: 2px; height: 2px; opacity: 0.01; }

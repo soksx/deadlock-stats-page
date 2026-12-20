@@ -1,10 +1,3 @@
-<!doctype html>
-<html lang="en">
-<meta charset="utf-8">
-<title>Deadlock stats page</title>
-<!-- Calculates player statistics for a Deadlock mod. It has nothing to show, because the mod opens it in a hidden panel. -->
-<body style="background:#101214">
-<script>
 // Runs in the mod's hidden HTML panel, published as a web page because the game only opens https addresses. Fetches the stats, compares them per hero and reports back through the page title.
 (() => {
   addEventListener("hashchange", () => location.reload()); // a new request does not reload the page by itself
@@ -177,4 +170,3 @@
     await report([...rows, ...older.filter((x) => !known.has(x.id))], heroes, 3);
   }).catch(fail);
 })();
-</script>

@@ -1,0 +1,69 @@
+name: Build
+
+# Every push is built and tested. On main, the website is published too, and a new number in VERSION creates a release with the VPK.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: ./build.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: see_stats
+          path: build/see_stats.vpk
+          if-no-files-found: error
+      - uses: actions/upload-pages-artifact@v5
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: build/site
+
+  website:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5
+
+  release: # after the website, because the mod needs its page
+    needs: website
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: see_stats
+      - run: |
+          version="v$(cat VERSION)"
+          if gh release view "$version" > /dev/null 2>&1; then echo "$version is already released"; exit 0; fi
+          case "$version" in *-*) kind=--prerelease ;; *) kind=--latest ;; esac
+          gh release create "$version" see_stats.vpk --target "$GITHUB_SHA" --title "See Stats $version" --generate-notes "$kind" \
+            --notes "Made for Deadlock build $(cat game/VERSION). Rename \`see_stats.vpk\` to a free \`pakNN_dir.vpk\` and put it in \`game/citadel/addons\`."
